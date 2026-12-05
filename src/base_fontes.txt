@@ -1,0 +1,10 @@
+[FONTE 1: Código de Defesa do Consumidor (Lei nº 8.078/1990) - Art. 46 e 51]
+- Contratos não obrigam o consumidor se não lhe for dada a oportunidade prévia de conhecer seu conteúdo ou se forem redigidos de modo a dificultar a compreensão.
+- São nulas cláusulas que estabeleçam obrigações consideradas abusivas ou coloquem o consumidor em desvantagem exagerada.
+
+[FONTE 2: Código Civil Brasileiro (Lei nº 10.406/2002) - Art. 421 e 422]
+- A liberdade contratual será exercida nos limites da função social do contrato.
+- Os contratantes são obrigados a guardar os princípios de probidade e boa-fé na conclusão e execução do contrato.
+
+[FONTE 3: Boas Práticas de Análise Documental Preventiva]
+- Todo contrato deve especificar claramente: objeto do serviço, valor total, forma de pagamento, prazo de vigência e condições de rescisão/multa.
