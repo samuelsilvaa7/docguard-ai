@@ -5,12 +5,21 @@ def carregar_arquivo(caminho: str) -> str:
     with open(caminho, "r", encoding="utf-8") as arquivo:
         return arquivo.read()
 
+def obter_modelo_ativo(client: Groq) -> str:
+    modelos = client.models.list().data
+    for m in modelos:
+        nome = m.id.lower()
+        if "whisper" not in nome and "guard" not in nome and "tts" not in nome:
+            return m.id
+    return modelos[0].id
+
 def analisar_documento(texto_documento: str, tipo_documento: str) -> str:
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         raise ValueError("A variável de ambiente GROQ_API_KEY não foi configurada.")
 
     client = Groq(api_key=api_key)
+    modelo_escolhido = obter_modelo_ativo(client)
 
     prompt_base = carregar_arquivo("prompt.md")
     fontes = carregar_arquivo("src/base_fontes.txt")
@@ -34,7 +43,7 @@ def analisar_documento(texto_documento: str, tipo_documento: str) -> str:
     """
 
     resposta = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=modelo_escolhido,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}
