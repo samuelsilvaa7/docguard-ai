@@ -9,7 +9,7 @@ def obter_modelo_ativo(client: Groq) -> str:
     modelos = client.models.list().data
     for m in modelos:
         nome = m.id.lower()
-        if "whisper" not in nome and "guard" not in nome and "tts" not in nome:
+        if any(familia in nome for familia in ["llama", "qwen", "gemma", "deepseek", "mixtral", "gpt"]) and "guard" not in nome:
             return m.id
     return modelos[0].id
 
