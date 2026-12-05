@@ -6,12 +6,14 @@ def carregar_arquivo(caminho: str) -> str:
         return arquivo.read()
 
 def obter_modelo_ativo(client: Groq) -> str:
-    modelos = client.models.list().data
+    modelos = [m.id for m in client.models.list().data]
     for m in modelos:
-        nome = m.id.lower()
-        if any(familia in nome for familia in ["llama", "qwen", "gemma", "deepseek", "mixtral", "gpt"]) and "guard" not in nome:
-            return m.id
-    return modelos[0].id
+        if "llama" in m.lower() and "guard" not in m.lower():
+            return m
+    for m in modelos:
+        if any(f in m.lower() for f in ["gemma", "mixtral", "gpt", "qwen"]) and "guard" not in m.lower():
+            return m
+    return modelos[0]
 
 def analisar_documento(texto_documento: str, tipo_documento: str) -> str:
     api_key = os.environ.get("GROQ_API_KEY")
@@ -30,13 +32,13 @@ def analisar_documento(texto_documento: str, tipo_documento: str) -> str:
     BASE DE FONTES E CRITÉRIOS OFICIAIS PARA CONSULTA:
     {fontes}
 
-    Instrução adicional: Cite explicitamente na seção 'Fontes e Critérios Utilizados' quais fontes da base foram aplicadas na análise.
+    Instrução adicional: Seja objetivo e cite na seção 'Fontes e Critérios Utilizados' quais fontes da base foram aplicadas.
     """
 
     user_prompt = f"""
-    Tipo de documento informado pelo usuário: {tipo_documento}
+    Tipo de documento: {tipo_documento}
 
-    TEXTO DO DOCUMENTO PARA ANÁLISE:
+    TEXTO DO DOCUMENTO:
     \"\"\"
     {texto_documento}
     \"\"\"
@@ -49,6 +51,7 @@ def analisar_documento(texto_documento: str, tipo_documento: str) -> str:
             {"role": "user", "content": user_prompt}
         ],
         temperature=0.2,
+        max_tokens=700,
     )
 
     return resposta.choices[0].message.content
